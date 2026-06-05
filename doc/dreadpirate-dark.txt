@@ -1,0 +1,207 @@
+*dreadpirate-dark.txt*   Dread Pirate Dark colorscheme for Neovim
+
+==============================================================================
+CONTENTS                                               *dreadpirate-dark-contents*
+
+  1. Introduction ......................... |dreadpirate-dark-intro|
+  2. Installation ......................... |dreadpirate-dark-install|
+  3. Setup & Options ...................... |dreadpirate-dark-setup|
+  4. Extensions ........................... |dreadpirate-dark-extensions|
+  5. Overrides ............................ |dreadpirate-dark-overrides|
+  6. API .................................. |dreadpirate-dark-api|
+  7. Commands ............................. |dreadpirate-dark-commands|
+  8. Palette .............................. |dreadpirate-dark-palette|
+
+==============================================================================
+1. INTRODUCTION                                           *dreadpirate-dark-intro*
+
+dreadpirate-dark.nvim is a Neovim colorscheme based on the Dread Pirate Dark Theme
+for IntelliJ IDEA (natebytes/Copilot-Dark-Theme-IntelliJ), itself inspired
+by the VS Code Copilot theme by Benjamin Benais.
+
+The palette features a near-black background (#1e1e1f) with vibrant syntax
+colors across the full green → blue → purple spectrum, faithful to the
+original VS Code / GitHub Copilot aesthetic.
+
+==============================================================================
+2. INSTALLATION                                         *dreadpirate-dark-install*
+
+lazy.nvim: ~
+>lua
+  {
+    "your-username/dreadpirate-dark.nvim",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      require("dreadpirate-dark").setup({})
+      vim.cmd("colorscheme dreadpirate-dark")
+    end,
+  }
+<
+
+Minimal (no setup call needed): ~
+>lua
+  vim.cmd("colorscheme dreadpirate-dark")
+<
+
+==============================================================================
+3. SETUP & OPTIONS                                        *dreadpirate-dark-setup*
+
+Call |dreadpirate-dark.setup()| before loading the colorscheme. All options
+are optional and shown below with their defaults:
+>lua
+  require("dreadpirate-dark").setup({
+    -- Remove all backgrounds (true transparency requires transparent terminal)
+    transparent = false,
+
+    -- Italicise comments
+    italic_comments = true,
+
+    -- Replace fillchars with spaces for a clean look
+    hide_fillchars = false,
+
+    -- Set terminal palette (vim.g.terminal_color_*)
+    terminal_colors = true,
+
+    -- Direct highlight overrides (table)
+    highlights = {
+      -- Comment = { fg = "#aaaaaa", italic = false },
+    },
+
+    -- Override function — receives the full palette
+    overrides = function(c)
+      return {
+        -- Normal = { fg = c.fg, bg = c.bgDark },
+      }
+    end,
+
+    -- Per-extension toggle (all enabled by default)
+    extensions = {
+      telescope        = true,
+      gitsigns         = true,
+      cmp              = true,
+      blinkcmp         = true,
+      whichkey         = true,
+      noice            = true,
+      notify           = true,
+      trouble          = true,
+      nvimtree         = true,
+      indentblankline  = true,
+      mini             = true,
+      leap             = true,
+      flash            = true,
+      fzflua           = true,
+      dashboard        = true,
+      alpha            = true,
+      lazy             = true,
+      treesitter       = true,
+      treesittercontext = true,
+      dapui            = true,
+      snacks           = true,
+    },
+  })
+<
+
+To disable all extensions except a few: >lua
+  extensions = {
+    default   = false,   -- disable everything
+    telescope = true,    -- then re-enable what you use
+    gitsigns  = true,
+  }
+<
+
+==============================================================================
+4. EXTENSIONS                                       *dreadpirate-dark-extensions*
+
+Each extension adds highlight groups for a supported plugin. They are loaded
+from `lua/dreadpirate-dark/extensions/<name>.lua` at colorscheme load time.
+
+Supported extensions:
+  alpha, blinkcmp, cmp, dapui, dashboard, flash, fzflua, gitsigns,
+  indentblankline, lazy, leap, mini, noice, notify, nvimtree, snacks,
+  telescope, treesitter, treesittercontext, trouble, whichkey
+
+==============================================================================
+5. OVERRIDES                                         *dreadpirate-dark-overrides*
+
+Two ways to override highlight groups:
+
+Table form (static): ~
+>lua
+  highlights = {
+    Normal  = { fg = "#ffffff", bg = "#000000" },
+    Comment = { fg = "#888888", italic = true },
+  }
+<
+
+Function form (with palette access): ~
+>lua
+  overrides = function(c)
+    return {
+      Normal     = { fg = c.fg, bg = c.bgDark },
+      ["@string"] = { fg = c.green, bold = true },
+    }
+  end
+<
+The function form is applied last and takes full precedence.
+
+==============================================================================
+6. API                                                    *dreadpirate-dark-api*
+
+`require("dreadpirate-dark").setup(opts)`                 *dreadpirate-dark.setup()*
+  Configure the colorscheme options. Can be called before or after load().
+
+`require("dreadpirate-dark").load()`                       *dreadpirate-dark.load()*
+  Apply the colorscheme. Called automatically by :colorscheme dreadpirate-dark.
+
+`require("dreadpirate-dark").get_colors()`           *dreadpirate-dark.get_colors()*
+  Returns the full color palette table. Useful for building custom statusline
+  themes, integrations, etc.
+>lua
+  local c = require("dreadpirate-dark").get_colors()
+  print(c.lighterPurple)  --> #C792EA
+<
+
+`require("dreadpirate-dark.util").blend(c1, c2, w)`   *dreadpirate-dark.util.blend*
+  Blend two hex colors. w=1.0 returns c1, w=0.0 returns c2.
+
+==============================================================================
+7. COMMANDS                                           *dreadpirate-dark-commands*
+
+`:DreadPirateDarkToggleTransparency`
+  Toggle background transparency on/off and reload the colorscheme.
+
+`:DreadPirateDarkToggleItalics`
+  Toggle italic comments on/off and reload the colorscheme.
+
+==============================================================================
+8. PALETTE                                              *dreadpirate-dark-palette*
+
+All hex values sourced from CopilotTheme.theme.json (natebytes/Copilot-Dark-Theme-IntelliJ).
+
+  Syntax colors:
+    yellow        #ffea6b   parameters, fields, string interpolation
+    purple        #ba8ef7   functions, methods
+    green         #5bec95   strings
+    red           #ff6a80   errors, exceptions, return
+    blue          #89ddff   types, operators
+    orange        #ffa763   numbers, constants, builtins
+    grey          #939da5   comments
+    pink          #ff8ad1   decorators, macros, labels
+    maroon        #b15e7c   deprecated
+    darkerBlue    #56adb7   namespaces, modules, imports
+    lighterPurple #C792EA   keywords (var/fn/class/if/for…)
+
+  Backgrounds:
+    bg            #1e1e1f   main editor
+    bgAlt         #232328   float windows, sidebars
+    bgDark        #161617   statusline
+    bg2           #2a2a2a   input fields, popups
+
+  Foregrounds:
+    fg            #dedee3   primary text
+    fgMuted       #b0b0b8   secondary text
+    fgDisabled    #6d6d70   disabled, line numbers
+
+==============================================================================
+vim:tw=78:ts=8:ft=help:norl:

@@ -1,0 +1,36 @@
+local M = {}
+function M.get(c, opts)
+  return {
+    CmpItemAbbr              = { fg = c.fgMuted },
+    CmpItemAbbrDeprecated    = { fg = c.maroon,        strikethrough = true },
+    CmpItemAbbrMatch         = { fg = c.yellow,        bold = true },
+    CmpItemAbbrMatchFuzzy    = { fg = c.yellow },
+    CmpItemMenu              = { fg = c.fgDisabled,    italic = true },
+    CmpItemKindText          = { fg = c.fg },
+    CmpItemKindMethod        = { fg = c.purple },
+    CmpItemKindFunction      = { fg = c.purple },
+    CmpItemKindConstructor   = { fg = c.yellow },
+    CmpItemKindField         = { fg = c.yellow },
+    CmpItemKindVariable      = { fg = c.fg },
+    CmpItemKindClass         = { fg = c.yellow },
+    CmpItemKindInterface     = { fg = c.yellow,        italic = true },
+    CmpItemKindModule        = { fg = c.darkerBlue },
+    CmpItemKindProperty      = { fg = c.yellow },
+    CmpItemKindUnit          = { fg = c.orange },
+    CmpItemKindValue         = { fg = c.orange },
+    CmpItemKindEnum          = { fg = c.yellow },
+    CmpItemKindKeyword       = { fg = c.lighterPurple },
+    CmpItemKindSnippet       = { fg = c.green },
+    CmpItemKindColor         = { fg = c.pink },
+    CmpItemKindFile          = { fg = c.darkerBlue },
+    CmpItemKindReference     = { fg = c.blue },
+    CmpItemKindFolder        = { fg = c.darkerBlue },
+    CmpItemKindEnumMember    = { fg = c.orange },
+    CmpItemKindConstant      = { fg = c.orange },
+    CmpItemKindStruct        = { fg = c.yellow },
+    CmpItemKindEvent         = { fg = c.pink },
+    CmpItemKindOperator      = { fg = c.blue },
+    CmpItemKindTypeParameter = { fg = c.yellow,        italic = true },
+  }
+end
+return M
